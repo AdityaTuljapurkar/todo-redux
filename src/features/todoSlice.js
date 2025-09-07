@@ -1,11 +1,11 @@
 import { createSlice, nanoid } from "@reduxjs/toolkit";
 
-const initalState = {
-  todos: [{ id: 1, text: "hello world" }],
+const initialState  = {
+  todos: [{ id: 1, text: "task 1" }],
 };
 
 export const todoSlice = createSlice({
-  initialState,
+  initialState ,
   name: "todos",
   reducers: {
     addTodo: (state, action) => {
@@ -20,7 +20,7 @@ export const todoSlice = createSlice({
     },
     updateTodo: (state, action) => {
       state.todos = state.todos.map((todo) => {
-        if (todo.id == action.payload.id) {
+        if (todo.id === action.payload.id) {
           return { ...todo, text: action.payload.text };
         }
         return todo;
